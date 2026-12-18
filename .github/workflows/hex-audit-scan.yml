@@ -310,6 +310,12 @@ jobs:
               echo "repository root, so the check is passing without having read anything."
             elif [ -z "${ERRORS}" ]; then
               echo "**The scan did not finish**, so there are no results. See the job log."
+            elif [ "${ERRORS}" = "0" ] && [ $((GATED + OTHER + RETIRED)) -eq 0 ]; then
+              echo "**No findings.**"
+              if [ "${IGNORED}" != "0" ]; then
+                echo
+                echo "Ignored in \`mix.exs\`: ${IGNORED}."
+              fi
             else
               echo "| HIGH or CRITICAL | Other advisories | Retired | Ignored | Scan errors |"
               echo "| --- | --- | --- | --- | --- |"
